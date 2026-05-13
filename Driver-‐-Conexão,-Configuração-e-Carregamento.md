@@ -56,8 +56,6 @@ Após a carga do módulo com `insmod`, o log do sistema (`dmesg`) deve confirmar
 ## 5. Dificuldades Encontradas e Soluções
 *   **Persistência do Driver Padrão:** Mesmo após adicionar o `cp210x` à blacklist, notamos que ele permanecia carregado se o dispositivo já estivesse plugado.
     *   **Solução:** Foi necessário descarregar o driver manualmente uma única vez com `sudo rmmod cp210x` antes de prosseguir. Aprendemos, com auxílio do Professor Mateus, que a blacklist impede o carregamento *automático*, mas não remove módulos que já residem na memória do kernel.
-*   **Formatação Hexadecimal:** No início, houve dúvida se o ID deveria ser inserido como string ou número.
-    *   **Solução:** Confirmamos que para o cabeçalho do driver, o formato deve ser numérico hexadecimal (`0xXXXX`).
 
 ---
 
