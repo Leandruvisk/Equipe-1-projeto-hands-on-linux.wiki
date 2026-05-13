@@ -1,0 +1,1 @@
+Para esta atividade foi necessário dar continuidade ao código já existente, adicionando a função de leitura analógica para adiquirir os valores do LDR e imprimi-los no terminal utilizando a função Serial.println. 
