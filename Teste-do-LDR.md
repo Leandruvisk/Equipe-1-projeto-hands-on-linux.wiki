@@ -2,6 +2,6 @@ Para esta atividade foi necessário dar continuidade ao código já existente, a
 
 Leitura do sensor LDR.
 
-<img width="1920" height="1080" alt="Screenshot_20260513_183912" src="https://github.com/user-attachments/assets/446deb37-730f-486b-9487-b0983c0db1c3" />
+<img width="960" height="540" alt="Screenshot_20260513_183912" src="https://github.com/user-attachments/assets/446deb37-730f-486b-9487-b0983c0db1c3" />
 
 Não houve impedimentos durante a implementação desta funcionalidade.
