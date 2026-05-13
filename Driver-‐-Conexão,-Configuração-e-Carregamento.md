@@ -47,7 +47,9 @@ Nota: Para facilitar a busca do driver no lsmod use um pipe com `grep [nome do d
 Após a carga do módulo com `insmod`, o log do sistema (`dmesg`) deve confirmar que o driver reconheceu o SmartLamp e executou a rotina de `probe`.
 
 **Evidência de Carregamento:**
-TODO: Adicionar prova
+
+<img width="825" height="276" alt="time_1_driver_1" src="https://github.com/user-attachments/assets/6c379743-c96a-407f-bba5-0c820bfb4f97" />
+
 
 ---
 
