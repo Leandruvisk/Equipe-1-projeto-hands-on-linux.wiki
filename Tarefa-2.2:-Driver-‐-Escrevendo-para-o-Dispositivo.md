@@ -6,16 +6,16 @@ Parametros da funçao usb_bulk_msg
 **smartlamp_device:**
 Ponteiro para o dispositivo USB (nesse caso, a ESP32 que utilizamos). 
 
-**usb_sndbulkpipe(smartlamp_device, usb_out):**
+** usb_sndbulkpipe(smartlamp_device, usb_out): **
 Cria o canal de comunicação (pipe). "usb_sndbulkpipe" define que a transferência é de saída (direção OUT, do host para o dispositivo). Ela vincula o dispositivo smartlamp_device ao endereço de endpoint contido na variável usb_out.
 
-**usb_out_buffer: **
+** usb_out_buffer: **
 Ponteiro para o buffer de memoria que armazena os dados enviados para a smartlamp
 
-**strlen(usb_out_buffer):**
+** strlen(usb_out_buffer): **
 Define o tamanho dos dados a serem transmitidos
 
-**&actual_size: **
+** &actual_size: **
  Após a execução, o kernel salvará em actual_size o número real de bytes que a smartlamp conseguiu receber.
 
 **1000:**
