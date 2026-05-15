@@ -15,19 +15,15 @@ Abaixo está o trecho completo da função desenvolvida, seguindo a lógica de l
 ```c
 static int usb_read_serial(void) {
     int ret, actual_size;
-    int recv_size = 0;  
+    int recv_size = 0;  // Quantidade de caracteres já recebidos em recv_line
     int i;
     int value = -1;
 
     printk(KERN_INFO "SmartLamp: Aguardando resposta do dispositivo...\n");
 
-    // Limpa o buffer para evitar lixo de memória de leituras anteriores
-    memset(recv_line, 0, MAX_RECV_LINE);
-
-    // Loop para continuar lendo até encontrar '\n' ou encher o buffer
-    while (recv_size < MAX_RECV_LINE - 1) {
-        
-        // Lê os dados através do usb_rcvbulkpipe e joga no buffer intermediário usb_in_buffer
+    // Enquanto o index interno da funcao nao chegar ao limite global
+    while (recv_size < MAX_RECV_LINE-1) {
+        // Envia um comando de GET para o device
         ret = usb_bulk_msg(smartlamp_device, usb_rcvbulkpipe(smartlamp_device, usb_in),
                            usb_in_buffer, usb_max_size, &actual_size, 2000);
 
@@ -35,15 +31,13 @@ static int usb_read_serial(void) {
             printk(KERN_ERR "SmartLamp: Erro ao ler dados da USB (código %d)\n", ret);
             return -1;
         }
-
-        // Itera sobre o tamanho real dos dados recebidos nesta fragmentação
+        
+        // Loop que itera cada buffer intermediario
         for (i = 0; i < actual_size; i++) {
-            
-            // Acumula no recv_line byte a byte
             recv_line[recv_size] = usb_in_buffer[i];
             recv_size++;
 
-            // Verifica se o caractere recebido é '\n' para sair do loop
+            // Caso o char atual for o final do vetor fechar toda a funcao
             if (usb_in_buffer[i] == '\n') {
                 recv_line[recv_size] = '\0'; // Adiciona '\0' ao final para formar uma string C válida
                 printk(KERN_INFO "SmartLamp: Linha completa recebida: %s", recv_line); // Imprime a linha com printk
@@ -51,13 +45,14 @@ static int usb_read_serial(void) {
                 // Extrai o valor numérico da resposta
                 sscanf(recv_line, "RES GET_LDR %d", &value);
                 
-                return value; // Retorna o valor numérico
+                return value;
             }
+            
         }
     }
-
     return -1;
 }
+
 
 ```
 
