@@ -21,11 +21,11 @@ Define o tamanho dos dados a serem transmitidos
 **1000:**
 Define o timeout de 1 segundo (1000 milisegundos). Se não houver resposta dentro desse prazo, a operação retonara uma mensagem de erro.
 
-**# Código completo da função usb_write_serial implementada.**
+#  2. Código completo da função usb_write_serial implementada.
 <img width="851" height="448" alt="image" src="https://github.com/user-attachments/assets/97d8d47d-a22a-426b-9ad3-1e7e5c33ea01" />
 
 
-# 2. Explique o formato do comando enviado e por que o caractere '\n' é necessário.
+# 3. Explique o formato do comando enviado e por que o caractere '\n' é necessário.
 %s - representa o nome do comando (SET_LED)
 %d - representa o parametro numerico (ex: 100)
 \n - representa a quebra de linha 
