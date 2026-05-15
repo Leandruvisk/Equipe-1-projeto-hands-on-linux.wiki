@@ -1,5 +1,5 @@
 Descreva os parâmetros da função usb_bulk_msg utilizados na escrita e o que cada um representa.
-# **Parametros da funçao usb_bulk_msg**
+# Parametros da funçao usb_bulk_msg
 <img width="707" height="46" alt="image" src="https://github.com/user-attachments/assets/0e63c78c-0bf5-438b-85f9-04f801465a23" />
 
 smartlamp_device:
