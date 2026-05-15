@@ -1,23 +1,24 @@
-1. Descreva os parâmetros da função usb_bulk_msg utilizados na escrita e o que cada um representa.
+# 1. Descreva os parâmetros da função usb_bulk_msg utilizados na escrita e o que cada um representa.
+
 Parametros da funçao usb_bulk_msg
 <img width="707" height="46" alt="image" src="https://github.com/user-attachments/assets/0e63c78c-0bf5-438b-85f9-04f801465a23" />
 
-smartlamp_device:
+**smartlamp_device:**
 Ponteiro para o dispositivo USB (nesse caso, a ESP32 que utilizamos). 
 
-usb_sndbulkpipe(smartlamp_device, usb_out):
+**usb_sndbulkpipe(smartlamp_device, usb_out):**
 Cria o canal de comunicação (pipe). "usb_sndbulkpipe" define que a transferência é de saída (direção OUT, do host para o dispositivo). Ela vincula o dispositivo smartlamp_device ao endereço de endpoint contido na variável usb_out.
 
-usb_out_buffer: 
+**usb_out_buffer: **
 Ponteiro para o buffer de memoria que armazena os dados enviados para a smartlamp
 
-strlen(usb_out_buffer):
+**strlen(usb_out_buffer):**
 Define o tamanho dos dados a serem transmitidos
 
-&actual_size: 
+**&actual_size: **
  Após a execução, o kernel salvará em actual_size o número real de bytes que a smartlamp conseguiu receber.
 
-1000:
+**1000:**
 Define o timeout de 1 segundo (1000 milisegundos). Se não houver resposta dentro desse prazo, a operação retonara uma mensagem de erro.
 
 **# Código completo da função usb_write_serial implementada.**
